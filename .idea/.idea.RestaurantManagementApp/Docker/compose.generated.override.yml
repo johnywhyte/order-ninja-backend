@@ -1,0 +1,22 @@
+# This is a generated file. Not intended for manual editing.
+version: "3.9"
+services:
+  restaurantmanagementapp-api:
+    build:
+      context: "C:\\Users\\thuye\\RiderProjects\\restaurant-management-app"
+      dockerfile: "RestaurantManagementApp.Api/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/RestaurantManagementApp.Api.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "restaurantmanagementapp.api:dev"
+    ports: []
+    volumes:
+    - "C:\\Users\\thuye\\RiderProjects\\restaurant-management-app\\RestaurantManagementApp.Api:/app:rw"
+    - "C:\\Users\\thuye\\RiderProjects\\restaurant-management-app:/src:rw"
+    - "C:\\Users\\thuye\\AppData\\Roaming\\Microsoft\\UserSecrets:/home/app/.microsoft/usersecrets"
+    - "C:\\Users\\thuye\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"

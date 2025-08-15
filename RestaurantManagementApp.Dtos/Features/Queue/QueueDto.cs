@@ -1,0 +1,11 @@
+﻿namespace RestaurantManagementApp.Dtos.Features.Queue;
+
+public class QueueDto
+{
+    public Guid QueueId { get; set; }
+    public int QueueNumber { get; set; }
+    public string CustomerName { get; set; }
+    public string PhoneNumber { get; set; }
+    public string NumberofPeople { get; set; }
+    public string QueueStatus { get; set; }
+}

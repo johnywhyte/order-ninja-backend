@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: restaurant-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "@nghe1996Alpha3"
+      MYSQL_DATABASE: restaurantdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  restaurantmanagementapp-api:
+    image: restaurantmanagementapp.api
+    build:
+      context: .
+      dockerfile: RestaurantManagementApp.Api/Dockerfile
+    container_name: restaurant-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5050
+      - ConnectionStrings__DefaultConnection=server=mysql;port=3306;database=restaurantdb;user=root;password="@nghe1996Alpha3"
+    ports:
+      - "5100:5050"
+      - "5101:5001"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:
